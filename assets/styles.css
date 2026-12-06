@@ -152,3 +152,20 @@ h1{font-size:clamp(2rem,4.5vw,3.2rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{f
 .rate-grid span{display:block;font-size:.8rem;color:var(--muted)}.rate-grid strong{font-family:var(--display);font-size:1.4rem;color:var(--forest)}
 .rates-card,.content article.card{margin-bottom:20px}
 .team-card p:last-child{font-size:.95rem}
+
+.danell.big .headshot{width:280px;height:280px;border-width:6px;margin-bottom:18px}
+.danell.big .dname{font-size:1.6rem}
+@media(max-width:600px){.danell.big .headshot{width:220px;height:220px}}
+.fhiq{border-left:6px solid var(--honey);margin:28px 0}
+.quiz .q{margin:0 0 22px}.quiz .q h3{margin-bottom:10px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:10px}
+.quiz .opts label{border:2px solid #d9d6cc;border-radius:999px;padding:10px 16px;cursor:pointer;background:#fff;font-weight:600}
+.quiz .opts input{position:absolute;opacity:0;pointer-events:none}
+.quiz .opts label:has(input:checked){border-color:var(--forest);background:var(--forest);color:#fff}
+.quiz .opts label:focus-within{outline:3px solid var(--honey)}
+.qprog{height:8px;background:#ece9df;border-radius:8px;margin:0 0 20px;overflow:hidden}.qprog span{display:block;height:100%;background:var(--honey);width:0;transition:width .3s}
+#quizResult .card{margin:0 0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.quiz fieldset{border:0;padding:0;min-width:0}
+article .steps{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){article .steps{grid-template-columns:1fr}}
