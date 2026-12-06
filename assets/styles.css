@@ -186,3 +186,14 @@ article .steps{grid-template-columns:repeat(3,1fr)}
 .tactic-list li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #ece9df}
 .tactic-list li div{display:flex;flex-direction:column}.tactic-list li span{font-size:.95rem}
 @media(max-width:560px){.tactic-list li{flex-direction:column;align-items:flex-start}}
+
+.ev-list{list-style:none;padding:0;margin:16px 0}
+.ev-list li{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid #ece9df;border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.ev-list li.ev-empty{display:block;background:transparent;border:0;padding:4px 0}
+.ev-date{flex:0 0 64px;text-align:center;background:var(--forest);color:#fff;border-radius:12px;padding:8px 0}
+.ev-date span{display:block;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em;color:var(--honey)}
+.ev-date strong{font-size:1.6rem;line-height:1}
+.ev-body{flex:1}.ev-body h3{margin:2px 0 4px;font-size:1.05rem}
+.ev-kind{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:700;margin:0}
+.ev-when{margin:0;font-size:.92rem}
+@media(max-width:560px){.ev-list li{flex-wrap:wrap}}
