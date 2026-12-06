@@ -204,3 +204,7 @@ article .steps{grid-template-columns:repeat(3,1fr)}
 .social a:hover,.social a:focus{background:var(--honey);color:var(--char);border-color:var(--honey)}
 .social svg{width:20px;height:20px}
 .social span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.eho{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.eho svg{vertical-align:middle}
+.hero-fine{color:rgba(255,255,255,.75);margin-top:10px}
+.tool-note{padding-top:0}
