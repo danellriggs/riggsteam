@@ -197,3 +197,5 @@ article .steps{grid-template-columns:repeat(3,1fr)}
 .ev-kind{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:700;margin:0}
 .ev-when{margin:0;font-size:.92rem}
 @media(max-width:560px){.ev-list li{flex-wrap:wrap}}
+
+.social{display:flex;flex-wrap:wrap;gap:8px}.social a{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:.85rem;text-decoration:none}
