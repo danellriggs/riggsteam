@@ -198,4 +198,9 @@ article .steps{grid-template-columns:repeat(3,1fr)}
 .ev-when{margin:0;font-size:.92rem}
 @media(max-width:560px){.ev-list li{flex-wrap:wrap}}
 
-.social{display:flex;flex-wrap:wrap;gap:8px}.social a{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:.85rem;text-decoration:none}
+.social{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.social li{margin:0}
+.social a{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;transition:background .2s,color .2s}
+.social a:hover,.social a:focus{background:var(--honey);color:var(--char);border-color:var(--honey)}
+.social svg{width:20px;height:20px}
+.social span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
