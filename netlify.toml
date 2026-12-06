@@ -1,0 +1,41 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Send the bare domain and old paths to the right place
+[[redirects]]
+  from = "/apply"
+  to = "https://app.crosscountrymortgage.com/#/choose-loan-type?referrerId=danell.riggs%40ccm.com"
+  status = 302
+
+[[redirects]]
+  from = "/upload"
+  to = "https://borrower.crosscountrymortgage.com/send-documents/danell.riggs@ccm.com/Upload"
+  status = 302
+
+[[redirects]]
+  from = "/review"
+  to = "https://g.page/r/CUyUSE-5VtSNEAE/review"
+  status = 302
+
+[[redirects]]
+  from = "/book"
+  to = "https://calendly.com/theriggsteam/meeting_with_d"
+  status = 302
+
+[[redirects]]
+  from = "/partners"
+  to = "https://calendly.com/theriggsteam/business-partner-meeting"
+  status = 302
