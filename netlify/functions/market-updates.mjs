@@ -21,6 +21,25 @@ const strip = (h) => h.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<scrip
   .replace(/&#39;|&rsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/[͏‌­]/g, "").replace(/\s+/g, " ").trim();
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+function removeTagged(h) {
+  const open = /<(table|div|tr|td|section|tbody)\b[^>]*(data-web="hide"|class="[^"]*\bweb-hide\b[^"]*")[^>]*>/i;
+  for (let guard = 0; guard < 50; guard++) {
+    const m = open.exec(h);
+    if (!m) break;
+    const name = m[1].toLowerCase();
+    const re = new RegExp(`<${name}\\b[^>]*>|</${name}>`, "gi");
+    re.lastIndex = m.index + m[0].length;
+    let depth = 1, end = -1, t;
+    while ((t = re.exec(h))) {
+      depth += t[0][1] === "/" ? -1 : 1;
+      if (depth === 0) { end = t.index + t[0].length; break; }
+    }
+    h = h.slice(0, m.index) + (end > 0 ? h.slice(end) : "");
+    if (end < 0) break;
+  }
+  return h;
+}
+
 function cleanEmail(html) {
   let h = html;
   // explicit markers
@@ -36,8 +55,8 @@ function cleanEmail(html) {
     if (PARTNER_ONLY.test(heads) || /^\s*(realtor|partner)[-\s]only/i.test(t)) return "";
     return sec;
   });
-  // anything carrying data-web="hide" or class web-hide (custom templates)
-  h = h.replace(/<(table|div|tr|td|section)\b[^>]*(data-web="hide"|class="[^"]*\bweb-hide\b[^"]*")[^>]*>[\s\S]*?<\/\1>/gi, "");
+  // anything carrying data-web="hide" or class web-hide (custom templates), nested tags handled
+  h = removeTagged(h);
   // footer links that may sit outside sections
   h = h.replace(/<a[^>]*(unsubscribe|profile\?u=|forward\?u=|\[UNIQID\])[^>]*>[\s\S]*?<\/a>/gi, "");
   // cell number -> office number, everywhere
