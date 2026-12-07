@@ -20,7 +20,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=202612061702">
+<link rel="stylesheet" href="/assets/styles.css?v=202612062136">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "@id": "https://askdanell.com/#business", "name": "Danell Riggs at CrossCountry Mortgage", "alternateName": "The Riggs Team", "url": "https://askdanell.com/", "telephone": "+19284580507", "email": "Danell@RiggsTeam.com", "image": "https://askdanell.com/assets/img/og-image.jpg", "priceRange": "$$", "address": {"@type": "PostalAddress", "streetAddress": "425 E Gurley St", "addressLocality": "Prescott", "addressRegion": "AZ", "postalCode": "86301", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.5413, "longitude": -112.4637}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}], "areaServed": [{"@type": "City", "name": "Prescott, AZ"}, {"@type": "City", "name": "Prescott Valley, AZ"}, {"@type": "City", "name": "Chino Valley, AZ"}, {"@type": "City", "name": "Dewey-Humboldt, AZ"}, {"@type": "City", "name": "Paulden, AZ"}, {"@type": "City", "name": "Mayer, AZ"}, {"@type": "City", "name": "Cottonwood, AZ"}, {"@type": "City", "name": "Camp Verde, AZ"}, {"@type": "City", "name": "Clarkdale, AZ"}, {"@type": "AdministrativeArea", "name": "Yavapai County, AZ"}], "employee": {"@id": "https://askdanell.com/about/#danell"}, "parentOrganization": {"@type": "Organization", "name": "CrossCountry Mortgage, LLC", "url": "https://crosscountrymortgage.com/"}, "sameAs": ["https://crosscountrymortgage.com/prescott-az-5080/", "https://www.experience.com/reviews/danell-riggs-462845", "https://share.google/0o0qABYjUuVS82rGU", "https://www.facebook.com/theriggsteam/", "https://www.instagram.com/theriggsteam_mortgage/", "https://www.linkedin.com/in/danellriggs", "https://www.youtube.com/@TheRiggsTeam"]}</script>
 
@@ -61,8 +61,8 @@
   <div class="card rates-card" id="liveRates"><p class="eyebrow">Today's mortgage rate averages</p>
     <div class="rate-grid" id="rateGrid"><p>Loading today's averages...</p></div>
     <p class="fine" id="rateSrc">Source: Mortgage News Daily index. National averages, not a rate quote. Your rate depends on your full scenario. <a href="/contact/">Ask me for your real numbers.</a></p></div>
-  <article class="card"><h2>This week's update</h2><p>My weekly market update is coming soon right here. Sign up below and it will land in your inbox too.</p></article>
-  
+  <div id="muLatest"><article class="card"><h2>This week's update</h2><p>Loading the latest What's Up in Lending...</p></article></div>
+  <div id="muArchive"></div>
 </div><div class="side">
 <aside class="card danell">
   <div class="headshot"><img src="/assets/img/danell-headshot.jpg" alt="Danell Riggs, mortgage lender in Prescott, AZ" width="120" height="120" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()"><span>DR</span></div>
@@ -87,6 +87,17 @@
   <a class="btn btn-light" href="https://calendly.com/theriggsteam/meeting_with_d" target="_blank" rel="noopener">Book a call</a>
   <a class="btn btn-light" href="tel:+19284580507">Call 928.458.0507</a></p>
 </div></section>
+<script>
+fetch('/.netlify/functions/market-updates').then(r=>r.json()).then(j=>{
+  const L=document.getElementById('muLatest'), A=document.getElementById('muArchive'); if(!L) return;
+  const it=(j.items||[]);
+  if(!it.length){L.innerHTML='<article class="card"><h2>This week's update</h2><p>My weekly market update is coming soon right here. Sign up below and it will land in your inbox too.</p></article>';return;}
+  const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const x=it[0];
+  L.innerHTML=`<article class="card"><p class="eyebrow">${e(x.dateLabel)}</p><h2><a href="${x.link}">${e(x.title)}</a></h2><p>${e(x.summary)}</p><p><a class="btn btn-forest" href="${x.link}">Read this week's update</a></p></article>`;
+  if(it.length>1) A.innerHTML='<h2>Past updates</h2><ul class="links">'+it.slice(1,24).map(u=>`<li><a href="${u.link}"><strong>${e(u.dateLabel)}</strong> · ${e(u.title)}</a></li>`).join('')+'</ul>';
+}).catch(()=>{});
+</script>
 <script>
 fetch('/.netlify/functions/mnd-rates').then(r=>r.json()).then(j=>{
   const g=document.getElementById('rateGrid'); if(!j.live||!j.rates){g.innerHTML='<p>Live averages are unavailable right now. <a href="https://www.mortgagenewsdaily.com/mortgage-rates/mnd" target="_blank" rel="noopener">View them on Mortgage News Daily</a>.</p>';return;}
@@ -132,7 +143,7 @@ fetch('/.netlify/functions/mnd-rates').then(r=>r.json()).then(j=>{
     <p><a href="https://crosscountrymortgage.com/mortgage/licensing-and-disclosures/" target="_blank" rel="noopener">Licensing &amp; Disclosures</a> · <a href="https://crosscountrymortgage.com/mortgage/privacy-policy/" target="_blank" rel="noopener">Privacy Statement</a> · <a href="https://crosscountrymortgage.com/mortgage/licensing-and-disclosures/terms-and-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a> · <a href="https://borrower.crosscountrymortgage.com/privacy-preferences-public" target="_blank" rel="noopener">Limit The Sharing of Your Personal Information (Affiliates and Third Parties)</a> · <a href="https://crosscountrymortgage.com/mortgage/ccpa/" target="_blank" rel="noopener">Do Not Sell or Share My Personal Information (CA, CT, MN, MT, OR)</a> · <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a></p>
   </div>
 </footer>
-<script src="/assets/main.js?v=202612061702" defer></script>
+<script src="/assets/main.js?v=202612062136" defer></script>
 
 </body>
 </html>

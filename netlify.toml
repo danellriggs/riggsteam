@@ -39,3 +39,14 @@
   from = "/partners"
   to = "https://calendly.com/theriggsteam/business-partner-meeting"
   status = 302
+
+# Each Mailchimp Partner Edition gets its own page, served live from the archive feed
+[[redirects]]
+  from = "/market-update/:slug/"
+  to = "/.netlify/functions/market-updates?slug=:slug"
+  status = 200
+
+[[redirects]]
+  from = "/market-update/:slug"
+  to = "/.netlify/functions/market-updates?slug=:slug"
+  status = 200
